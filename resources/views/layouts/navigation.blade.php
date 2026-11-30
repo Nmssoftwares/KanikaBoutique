@@ -15,6 +15,10 @@
                     <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                         {{ __('Dashboard') }}
                     </x-nav-link>
+                    @if (Auth::user()->is_admin)
+                        <x-nav-link :href="route('admin.items.index')" :active="request()->routeIs('admin.items.*')">Photos</x-nav-link>
+                        <x-nav-link :href="route('admin.settings.edit')" :active="request()->routeIs('admin.settings.*')">Site Settings</x-nav-link>
+                    @endif
                 </div>
             </div>
 

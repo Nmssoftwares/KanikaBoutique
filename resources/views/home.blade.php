@@ -116,7 +116,7 @@
     </symbol>
   </defs>
 </svg>
-<div class="bar">Perfect Stitching, Perfect Style</div>
+<div class="bar">{{ \App\Models\Content::get('top_bar', 'Perfect Stitching, Perfect Style') }}</div>
 <header><div class="nav">
   <ul><li><a href="#services">Services</a></li><li><a href="#collection">Collection</a></li><li><a href="#kurtis">Kurtis</a></li></ul>
   <a class="logo" href="#top"><b>Kanika</b><small>Ladies Tailors</small></a>
@@ -181,7 +181,14 @@
       <div class="eyebrow rv">Collection</div>
       <h2 class="rv" style="margin-top:18px">Styles through the arch.</h2>
       <p class="sub rv" style="margin-top:20px">Sample photos for this demo. The shop's own photographs take their place before launch.</p>
-      <div class="arches" id="arches"><div class="ac a0 rv"><div class="ph" role="img" aria-label="Maroon silk blouse with sweetheart neckline and gold border sleeves" style="background-image:var(--m1)"></div><small>Silk blouse</small><b>Sweetheart neckline</b></div><div class="ac a1 rv"><div class="ph" role="img" aria-label="Maroon blouse back with scalloped edge and tassel tie" style="background-image:var(--m2)"></div><small>Back design</small><b>Scalloped tie-up back</b></div><div class="ac a2 rv"><div class="ph" role="img" aria-label="Sage green sweetheart neckline blouse" style="background-image:var(--g1)"></div><small>Blouse</small><b>Sage green sweetheart</b></div><div class="ac a3 rv"><div class="ph" role="img" aria-label="Sage green blouse back with ruffle tassel tie" style="background-image:var(--g2)"></div><small>Back design</small><b>Ruffle tassel tie</b></div><div class="ac a4 rv"><div class="ph" role="img" aria-label="Plum satin sharara set with floral embroidery" style="background-image:var(--d1)"></div><small>Salwar set</small><b>Embroidered sharara</b></div><div class="ac a0 rv"><div class="ph" role="img" aria-label="Ivory anarkali with mirror-work neckline" style="background-image:var(--d2)"></div><small>Festive</small><b>Mirror-work anarkali</b></div></div>
+      <div class="arches" id="arches">
+  @foreach ($collection as $item)
+    <div class="ac a{{ $loop->index % 5 }} rv">
+      <div class="ph" role="img" aria-label="{{ $item->title }}" style="background-image:url('{{ asset($item->image) }}')"></div>
+      <small>{{ $item->subtitle }}</small><b>{{ $item->title }}</b>
+    </div>
+  @endforeach
+</div>
     </section>
 
     <section id="kurtis">
@@ -197,8 +204,11 @@
           <a class="btn" href="#contact">Book a fitting</a>
         </div>
       </div>
-      <div class="kgrid"><figure class="kc rv"><div class="kimg" role="img" aria-label="Blue block-print short kurti with square neck and bell sleeves" style="background-image:var(--k1)"></div><figcaption>Blue block-print square neck</figcaption></figure><figure class="kc rv"><div class="kimg" role="img" aria-label="Black halter short kurti with cream paisley print" style="background-image:var(--k2)"></div><figcaption>Black halter print</figcaption></figure><figure class="kc rv"><div class="kimg" role="img" aria-label="Teal printed short kurti with tie straps and tassel hem" style="background-image:var(--k3)"></div><figcaption>Teal tie-strap with tassels</figcaption></figure><figure class="kc rv"><div class="kimg" role="img" aria-label="Ivory halter short kurti with black block print" style="background-image:var(--k4)"></div><figcaption>Ivory halter block print</figcaption></figure><figure class="kc rv"><div class="kimg" role="img" aria-label="Red short kurti with lotus embroidery and flared sleeves" style="background-image:var(--k5)"></div><figcaption>Red embroidered flare sleeve</figcaption></figure><figure class="kc rv"><div class="kimg" role="img" aria-label="Ivory short kurti with small floral buti print" style="background-image:var(--k6)"></div><figcaption>Ivory floral buti</figcaption></figure><figure class="kc rv"><div class="kimg" role="img" aria-label="Indigo short kurti with geometric print" style="background-image:var(--k7)"></div><figcaption>Indigo geometric print</figcaption></figure><figure class="kc rv"><div class="kimg" role="img" aria-label="Rust block-print cold-shoulder short kurti with pom-pom trim" style="background-image:var(--k8)"></div><figcaption>Rust cold-shoulder</figcaption></figure></div>
-      <p class="note">Sample photos for this demo. The shop's own photographs take their place before launch.</p>
+      <div class="kgrid">
+  @foreach ($kurtis as $item)
+    <figure class="kc rv"><div class="kimg" role="img" aria-label="{{ $item->title }}" style="background-image:url('{{ asset($item->image) }}')"></div><figcaption>{{ $item->title }}</figcaption></figure>
+  @endforeach
+</div>
     </section>
 
     <section id="lookbook">
