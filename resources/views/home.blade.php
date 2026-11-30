@@ -245,30 +245,59 @@
       </div>
     </section>
 
-    <section id="contact" style="padding-top:0">
-      <div class="contact rv">
-        <div class="eyebrow">Contact us</div>
-        <h2>Book your fitting.</h2>
-        <div class="tel">99243 24130</div>
-        <dl class="rows">
-          <div><dt>Phone and WhatsApp</dt><dd>99243 24130</dd></div>
-          <div><dt>Shop address</dt><dd>Shop No. 12, ABC Complex, Alkapuri, Vadodara, Gujarat 390007</dd></div>
-          <div><dt>Opening hours</dt><dd> 9:00 AM &ndash; 7:00 PM</dd></div>
-        </dl>
-        <div class="cta"><a class="btn" href="tel:+919924324130">Call now</a><a class="btn out" href="https://wa.me/919924324130" target="_blank" rel="noopener">WhatsApp</a></div>
-<div class="social">
-  <a href="https://www.instagram.com/INSTA_ID" target="_blank" rel="noopener" aria-label="Instagram">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
-    <span>Instagram</span>
-  </a>
-  <a href="https://www.youtube.com/@YOUTUBE_ID" target="_blank" rel="noopener" aria-label="YouTube">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/></svg>
-    <span>YouTube</span>
-  </a>
-</div>
+    @php
+    $phone = \App\Models\Content::get('phone', '99243 24130');
+    $wa    = preg_replace('/\D/', '', \App\Models\Content::get('whatsapp', '919924324130'));
+    $addr  = \App\Models\Content::get('address');
+    $hours = \App\Models\Content::get('hours');
+    $ig    = ltrim(\App\Models\Content::get('instagram'), '@');
+    $yt    = \App\Models\Content::get('youtube');
+    $ytUrl = str_starts_with($yt, 'http') ? $yt : 'https://www.youtube.com/@' . ltrim($yt, '@');
+@endphp
+<section id="contact" style="padding-top:0">
+  <div class="contact rv">
+    <div class="eyebrow">Contact us</div>
+    <h2>Book your fitting.</h2>
+    <div class="tel">{{ $phone }}</div>
+    <dl class="rows">
+      <div><dt>Phone and WhatsApp</dt><dd>{{ $phone }}</dd></div>
+      <div><dt>Shop address</dt><dd>{{ $addr ?: 'Address coming soon' }}</dd></div>
+      <div><dt>Opening hours</dt><dd>{{ $hours ?: 'Timings coming soon' }}</dd></div>
+    </dl>
+    <div class="cta">
+      <a class="btn" href="tel:+{{ $wa }}">Call now</a>
+      <a class="btn out" href="https://wa.me/{{ $wa }}" target="_blank" rel="noopener">WhatsApp</a>
+
+    </div>
+    @if ($ig || $yt)
+      <div class="social">
+        @if ($ig)
+          <a href="https://www.instagram.com/{{ $ig }}" target="_blank" rel="noopener" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+            <span>Instagram</span>
+          </a>
+        @endif
+        @if ($yt)
+          <a href="{{ $ytUrl }}" target="_blank" rel="noopener" aria-label="YouTube">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/></svg>
+            <span>YouTube</span>
+          </a>
+        @endif
       </div>
-    </section>
-    <footer><b>Kanika Ladies Tailors</b>Vadodara, Gujarat &nbsp;&middot;&nbsp; <a href="https://www.instagram.com/INSTA_ID" target="_blank" rel="noopener">Instagram</a> &nbsp;&middot;&nbsp; <a href="https://www.youtube.com/@YOUTUBE_ID" target="_blank" rel="noopener">YouTube</a></footer>
+    @endif
+  </div>
+</section>
+  <footer><b>Kanika Ladies Tailors</b>Vadodara, Gujarat
+  @if ($ig) &nbsp;&middot;&nbsp; <a href="https://www.instagram.com/{{ $ig }}" target="_blank" rel="noopener">Instagram</a> @endif
+  @if ($yt) &nbsp;&middot;&nbsp; <a href="{{ $ytUrl }}" target="_blank" rel="noopener">YouTube</a> @endif
+  <div class="powered">
+    <a href="https://YOUR-NMS-WEBSITE.com" target="_blank" rel="noopener">
+      <span>Powered by</span>
+      <img src="{{ asset('images/nms-logo.png') }}" alt="NMS Software">
+      <span>NMS Software</span>
+    </a>
+  </div>
+</footer>
   </div>
 </main>
 

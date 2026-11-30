@@ -10,17 +10,20 @@ class SiteSeeder extends Seeder
 {
     public function run(): void
     {
-        $contents = [
+              $contents = [
             'top_bar'   => 'Perfect Stitching, Perfect Style',
             'phone'     => '99243 24130',
             'whatsapp'  => '919924324130',
-            'address'   => 'YOUR SHOP ADDRESS HERE, Vadodara, Gujarat',
-            'hours'     => 'Mon – Sat, 9:00 AM – 7:00 PM',
-            'instagram' => 'INSTA_ID',
-            'youtube'   => '@YOUTUBE_ID',
+            'address'   => 'B-4/368 Siddhartha Bungalow Sama Savali Road Vadodara',
+            'hours'     => '9:00 AM – 7:00 PM',
+            'instagram' => 'prajapati_p', 
+            'youtube'   => '@Kaniskaprajapati7333',
         ];
         foreach ($contents as $k => $v) {
-            Content::firstOrCreate(['key' => $k], ['value' => $v]);
+            $row = Content::firstOrCreate(['key' => $k], ['value' => $v]);
+            if (blank($row->value) && ! blank($v)) {
+                $row->update(['value' => $v]);
+            }
         }
 
         if (Item::count() > 0) {

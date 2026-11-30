@@ -3,23 +3,27 @@
 namespace Database\Seeders;
 
 use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
 {
-    use WithoutModelEvents;
-
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
-        // User::factory(10)->create();
+        // Admin login: created only if it doesn't exist yet,
+        // so it never overwrites a password you changed later.
+        User::firstOrCreate(
+            ['email' => 'kani@gmail.com'],
+            [
+                'name'              => 'Kanika',
+                'password'          => 'kani@nms',
+                'is_admin'          => true,
+                'email_verified_at' => now(),
+            ]
+        );
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        // Website settings and starter photos
+        $this->call(SiteSeeder::class);
+        $this->call(FixContentSeeder::class);
+        $this->call(ResetAdminSeeder::class);
     }
 }

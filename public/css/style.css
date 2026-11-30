@@ -185,3 +185,8 @@ footer b{display:block;font:400 1.6rem var(--head);color:var(--maroon);letter-sp
 .social svg{width:20px;height:20px;flex:none}
 footer a{color:var(--maroon);text-decoration:none;border-bottom:1px solid var(--gold)}
 footer a:hover{color:var(--gold)}
+/* Powered by NMS */
+.powered{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.powered a{display:inline-flex;align-items:center;gap:10px;border:0;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--soft)}
+.powered img{height:34px;width:auto}
+.powered a:hover{color:var(--maroon)}

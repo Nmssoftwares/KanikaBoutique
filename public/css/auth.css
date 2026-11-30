@@ -1,0 +1,25 @@
+body.auth{margin:0;min-height:100vh;font-family:'Jost',system-ui,sans-serif;color:#2a1a1f;
+  background:radial-gradient(1100px 500px at 50% -10%,rgba(233,200,114,.18),transparent 60%),linear-gradient(160deg,#4a1230,#6b1531 60%,#8c2347)}
+.auth-wrap{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 18px}
+.auth-brand{font-family:'Cormorant Garamond',Georgia,serif;font-size:2.8rem;color:#fff;letter-spacing:.04em;text-align:center;line-height:1}
+.auth-brand span{display:block;font-family:'Jost',sans-serif;font-size:.7rem;letter-spacing:.4em;text-transform:uppercase;color:#e9c872;margin-top:10px}
+.auth-brand:after{content:"";display:block;width:60px;height:1px;background:#e9c872;margin:18px auto 0}
+
+.auth-card{width:100%;max-width:420px;margin-top:26px;background:#fff;border-radius:16px;padding:34px 32px;border-top:4px solid #e9c872;box-shadow:0 30px 60px -20px rgba(0,0,0,.45)}
+.auth-card:before{content:"Admin sign in";display:block;font-family:'Cormorant Garamond',Georgia,serif;font-size:1.7rem;color:#4a1230;margin-bottom:20px}
+
+.auth-card label{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:#6c565c;font-weight:400}
+.auth-card input:not([type=checkbox]){width:100%;padding:12px 14px;border:1px solid #d9ccd0;border-radius:10px;background:#fff;font:inherit;box-shadow:none}
+.auth-card input:not([type=checkbox]):focus{outline:2px solid rgba(176,138,62,.45);border-color:#b08a3e;box-shadow:none}
+.auth-card input[type=checkbox]{accent-color:#6b1531;border-radius:4px}
+.auth-card button[type=submit]{background:#6b1531;color:#fff;border:1px solid #6b1531;border-radius:10px;padding:12px 24px;font:inherit;font-size:.82rem;letter-spacing:.18em;text-transform:uppercase;transition:.2s}
+.auth-card button[type=submit]:hover{background:#4a1230}
+.auth-card a{color:#6b1531}
+.auth-card a:hover{color:#b08a3e}
+.auth-card ul{padding:0;list-style:none}
+
+.auth-foot{margin-top:26px;text-align:center;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.7)}
+.auth-foot a{color:#e9c872;text-decoration:none}
+.auth-foot a:hover{color:#fff}
+.auth-foot .pw{margin-top:16px;display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.92);padding:6px 14px;border-radius:30px;color:#6c565c}
+.auth-foot .pw img{height:26px;width:auto}

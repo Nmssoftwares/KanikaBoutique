@@ -57,7 +57,12 @@ class ItemController extends Controller
 
         return redirect()->route('admin.items.index')->with('status', 'Item deleted.');
     }
+        public function toggle(Item $item)
+    {
+        $item->update(['is_active' => ! $item->is_active]);
 
+        return back()->with('status', $item->is_active ? 'Item is now visible on the website.' : 'Item hidden from the website.');
+    }
     private function validated(Request $request, bool $creating): array
     {
         $data = $request->validate([
