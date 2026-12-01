@@ -16,6 +16,7 @@
       <a href="{{ route('dashboard') }}" class="{{ request()->routeIs('dashboard') ? 'on' : '' }}">Dashboard</a>
       @if (auth()->user()->is_admin)
         <a href="{{ route('admin.items.index') }}" class="{{ request()->routeIs('admin.items.*') ? 'on' : '' }}">Photos</a>
+        <a href="{{ route('admin.analytics') }}" class="{{ request()->routeIs('admin.analytics') ? 'on' : '' }}">Analytics</a>
         <a href="{{ route('admin.settings.edit') }}" class="{{ request()->routeIs('admin.settings.*') ? 'on' : '' }}">Site Settings</a>
       @endif
       <a href="{{ route('home') }}" target="_blank">View website ↗</a>

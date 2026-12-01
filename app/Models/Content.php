@@ -8,15 +8,10 @@ class Content extends Model
 {
     protected $guarded = [];
 
-    public static function get($key, $default = '')
+    public static function get(string $key, string $default = ''): string
     {
-        return cache()->rememberForever("content_$key", function () use ($key, $default) {
-            return optional(static::where('key', $key)->first())->value ?? $default;
-        });
-    }
+        $value = static::where('key', $key)->value('value');
 
-    protected static function booted()
-    {
-        static::saved(fn ($c) => cache()->forget("content_{$c->key}"));
+        return $value === null ? $default : $value;
     }
 }

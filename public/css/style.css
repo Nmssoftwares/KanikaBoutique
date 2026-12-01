@@ -190,3 +190,10 @@ footer a:hover{color:var(--gold)}
 .powered a{display:inline-flex;align-items:center;gap:10px;border:0;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--soft)}
 .powered img{height:34px;width:auto}
 .powered a:hover{color:var(--maroon)}
+/* Book button with number (mobile) */
+@media(max-width:900px){
+  .nav .btn{white-space:nowrap;letter-spacing:.06em;font-size:.8rem;padding:10px 14px}
+}
+@media(max-width:360px){
+  .nav .btn{font-size:.72rem;padding:9px 10px;letter-spacing:.03em}
+}a
