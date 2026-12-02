@@ -473,10 +473,10 @@
         @if ($ig) &nbsp;&middot;&nbsp; <a href="https://www.instagram.com/{{ $ig }}" target="_blank" rel="noopener">Instagram</a> @endif
         @if ($yt) &nbsp;&middot;&nbsp; <a href="{{ $ytUrl }}" target="_blank" rel="noopener">YouTube</a> @endif
         <div class="powered">
-          <a href="https://YOUR-NMS-WEBSITE.com" target="_blank" rel="noopener">
+          <a href="https://www.nmssoftwares.com/" target="_blank" rel="noopener">
             <span>Powered by</span>
             <img src="{{ asset('images/nms-logo.png') }}" alt="NMS Software">
-            <span>NMS Software</span>
+            <span>NMS Softwares and Innovation India Pvt Ltd.</span>
           </a>
         </div>
       </footer>
@@ -484,19 +484,22 @@
   </main>
 
   <script src="{{ asset('js/main.js') }}"></script>
-<script>
-document.addEventListener('click', function (e) {
-  var a = e.target.closest('a[href]');
-  if (!a) return;
-  var h = a.href, k = '';
-  if (h.indexOf('tel:') === 0) k = 'call';
-  else if (h.indexOf('wa.me') > -1) k = 'whatsapp';
-  else if (h.indexOf('instagram.com') > -1) k = 'instagram';
-  else if (h.indexOf('youtube.com') > -1) k = 'youtube';
-  else if (h.indexOf('google.com/maps') > -1) k = 'directions';
-  if (k) fetch('{{ url('/track') }}/' + k, { keepalive: true }).catch(function () {});
-}, true);
-</script>
+  <script>
+    document.addEventListener('click', function(e) {
+      var a = e.target.closest('a[href]');
+      if (!a) return;
+      var h = a.href,
+        k = '';
+      if (h.indexOf('tel:') === 0) k = 'call';
+      else if (h.indexOf('wa.me') > -1) k = 'whatsapp';
+      else if (h.indexOf('instagram.com') > -1) k = 'instagram';
+      else if (h.indexOf('youtube.com') > -1) k = 'youtube';
+      else if (h.indexOf('google.com/maps') > -1) k = 'directions';
+      if (k) fetch('{{ url(' / track ') }}/' + k, {
+        keepalive: true
+      }).catch(function() {});
+    }, true);
+  </script>
 </body>
 
 </html>
