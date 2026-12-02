@@ -1,0 +1,18 @@
+
+---
+deployment:
+  tasks:
+    - export APPPATH=/home/omconstr/kanikaboutique
+    - export PUBLICPATH=/home/omconstr/kanikaboutique/public
+    - /bin/mkdir -p $APPPATH
+    - /bin/cp -R app $APPPATH/
+    - /bin/cp -R bootstrap $APPPATH/
+    - /bin/cp -R config $APPPATH/
+    - /bin/cp -R database $APPPATH/
+    - /bin/cp -R resources $APPPATH/
+    - /bin/cp -R routes $APPPATH/
+    - /bin/cp -R tests $APPPATH/
+    - /bin/cp artisan $APPPATH/
+    - /bin/cp composer.json $APPPATH/
+    - /bin/cp composer.lock $APPPATH/
+    - /bin/cp -R public/. $PUBLICPATH/
